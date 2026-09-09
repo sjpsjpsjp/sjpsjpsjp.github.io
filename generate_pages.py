@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
 """
 generate_pages.py — Build research.html, downloads.html, pruitt_bib.bib,
-and update the bio and honors in index.html from spcv.tex.
+and update the bio and honors in index.html from _tex/spcv.tex.
 
-Run this script (python generate_pages.py) whenever spcv.tex is updated.
-It reads paper entries from spcv.tex — titles, authors, venues, and the
-\webid / \webshort / \webfull / \webtags / \weblinks / \webnotes commands —
-and writes fresh output files.
+Run this script (python generate_pages.py) from the repo root whenever
+_tex/spcv.tex is updated. It reads paper entries from that file — titles,
+authors, venues, and the \webid / \webshort / \webfull / \webtags /
+\weblinks / \webnotes commands — and writes fresh output files.
+
+The LaTeX sources live in _tex/, which Jekyll does not publish (see
+_config.yml); only the compiled spcv.pdf is copied to the repo root and served.
 """
 
 import json
-import re, subprocess, sys
+import re, shutil, subprocess, sys
 from pathlib import Path
 
-TEX_FILE        = Path('spcv.tex')
+TEX_FILE        = Path('_tex/spcv.tex')
 HTML_FILE       = Path('research.html')
 BIB_FILE        = Path('pruitt_bib.bib')
 INDEX_FILE      = Path('index.html')
 DOWNLOADS_FILE  = Path('downloads.html')
 MAINTAINED_FILE = Path('maintained.json')
+PDF_FILE        = Path('spcv.pdf')
 
 JOURNAL_ABBREVS = {
     'Journal of Finance':                          'JF',
@@ -1115,13 +1119,13 @@ def main():
     if bio_html:
         update_index_bio(bio_html)
     else:
-        print("Warning: Bio section not found in spcv.tex.", file=sys.stderr)
+        print("Warning: Bio section not found in _tex/spcv.tex.", file=sys.stderr)
 
     honors = parse_honors(tex)
     if honors:
         update_index_honors(honors)
     else:
-        print("Warning: Honors section not found in spcv.tex.", file=sys.stderr)
+        print("Warning: Honors section not found in _tex/spcv.tex.", file=sys.stderr)
 
     update_index_dropdown(working, published, other, older)
 
@@ -1129,11 +1133,16 @@ def main():
 
 
 def compile_pdf():
-    """Compile spcv.tex → spcv.pdf using pdflatex (run twice for references)."""
+    """Compile _tex/spcv.tex → spcv.pdf using pdflatex (run twice for references).
+
+    pdflatex runs inside _tex/, where res.cls and the .aux files live; the
+    finished PDF is then copied to the repo root, which is the only copy the
+    website serves.
+    """
     if not TEX_FILE.exists():
         print(f"Warning: {TEX_FILE} not found — skipping PDF compile.", file=sys.stderr)
         return
-    cmd = ['pdflatex', '-interaction=nonstopmode', str(TEX_FILE)]
+    cmd = ['pdflatex', '-interaction=nonstopmode', TEX_FILE.name]
     cwd = TEX_FILE.parent.resolve()
     for run in range(2):
         result = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
@@ -1141,8 +1150,8 @@ def compile_pdf():
             log_tail = '\n'.join(result.stdout.splitlines()[-20:])
             print(f"pdflatex error (run {run+1}):\n{log_tail}", file=sys.stderr)
             return
-    pdf = cwd / 'spcv.pdf'
-    print(f"Compiled {pdf}  ({pdf.stat().st_size:,} bytes)")
+    shutil.copy2(cwd / PDF_FILE.name, PDF_FILE)
+    print(f"Compiled {PDF_FILE}  ({PDF_FILE.stat().st_size:,} bytes)")
 
 
 if __name__ == '__main__':

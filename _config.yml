@@ -1,0 +1,26 @@
+# GitHub Pages (Jekyll) configuration for www.sethpruitt.net.
+#
+# Anything listed under `exclude` stays in the git repository but is NOT copied
+# into the published site, so it is not fetchable at https://www.sethpruitt.net/.
+# Jekyll already ignores directories whose names begin with an underscore, so
+# _tex/ is kept out twice over, on purpose.
+#
+# Note this hides files from the *website* only. This repository is public, so
+# everything in it remains browsable at github.com/sjpsjpsjp/sjpsjpsjp.github.io.
+
+exclude:
+  - _tex/
+  - _scratch/
+
+  # Build plumbing. generate_pages.py stays at the repo root rather than moving
+  # into a _py/ directory: it resolves every path (research.html, index.html,
+  # _tex/spcv.tex) relative to the working directory, so it has to be run from
+  # the root anyway, and a one-file directory would only add a way to run it
+  # from the wrong place. Excluding it here unpublishes it just as effectively.
+  - generate_pages.py
+
+# Deliberately NOT excluded: ipca.py and ipca_public.py. No page links them any
+# more -- the IPCA offering points at github.com/sjpsjpsjp/ipca -- but they were
+# linked as "Python code (Pruitt)" from 2026-03-24 (2382c68) to 2026-04-02
+# (6eb285b), so an external bookmark may still reach them. They are cheap to
+# keep serving; unpublishing them would only break links.

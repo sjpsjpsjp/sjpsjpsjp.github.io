@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Working files (probes, one-off scripts, logs) — never published, never committed
+_scratch/
+
+# LaTeX build artifacts, produced in _tex/ by pdflatex/latexmk.
+# The PDFs in _tex/ are working copies; the published ones live at the repo
+# root, put there by _tex/Makefile, and those ARE tracked.
+_tex/*.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
