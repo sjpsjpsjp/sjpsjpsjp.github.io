@@ -1,0 +1,74 @@
+% joe2015_corrigendum.tex
+%
+% Corrigendum to Kelly and Pruitt (2015), "The Three-Pass Regression Filter:
+% A New Approach to Forecasting with Many Predictors," Journal of Econometrics
+% 186(2): 294-316.
+%
+% NOTE: this source was reconstructed from the published PDF (pdfTeX 1.40.14,
+% June 2015, originally titled ERRATA and filed as
+% KellyPruitt_JoE2015_errata.pdf); the original .tex was not available.
+% The only intentional change is the retitling ERRATA -> Corrigendum.
+%
+% Build from _tex/:  make ../joe2015_corrigendum.pdf
+%              or:   latexmk -pdf joe2015_corrigendum.tex
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- math
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+
+% --- floats
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+
+% --- text
+\usepackage{setspace}
+\usepackage{natbib}
+
+% --- links, in the same maroon the CV and the website use
+\usepackage{color}
+\definecolor{maroon}{rgb}{0.55,0.14,0.20}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=maroon,linkcolor=maroon,citecolor=maroon,
+            pdftitle={Corrigendum: The Three-Pass Regression Filter},
+            pdfauthor={Bryan Kelly, Seth Pruitt}}
+\usepackage[nameinlink]{cleveref}   % must follow hyperref
+
+% The published errata sets all matrices and vectors in bold italic.
+\newcommand{\mat}[1]{\bm{#1}}
+
+% The original title reads "Forecasting Using Many Predictors", but the
+% published article is "...Forecasting with Many Predictors" (J. Econometrics
+% 186(2): 294-316). Transcribed as printed; swap the line below to correct it.
+% \title{The Three-Pass Regression Filter: A New Approach to\\
+%        Forecasting with Many Predictors:\\ Corrigendum}
+\title{The Three-Pass Regression Filter: A New Approach to\\
+       Forecasting Using Many Predictors:\\ Corrigendum}
+\author{Bryan Kelly \and Seth Pruitt}
+\date{June 2015}
+
+\begin{document}
+\maketitle
+
+\emph{Typos appear in the first sentence of the last paragraph of the left column
+of page 296. The first sentence should read:}
+
+We can rewrite the forecast as
+\begin{align}
+  \hat{\mat{y}}    &= \mat{\iota}_T \bar{y} + \hat{\mat{F}}' \hat{\mat{\beta}}
+                      \nonumber \\
+  \hat{\mat{F}}    &= \mat{S}_{ZZ} (\mat{W}_{XZ}' \mat{W}_{XZ})^{-1}
+                      \mat{W}_{XZ}' \mat{X}' \mat{J}_T \tag{2} \\
+  \hat{\mat{\beta}} &= \mat{S}_{ZZ}^{-1} \mat{W}_{XZ}' \mat{W}_{XZ}
+                      (\mat{W}_{XZ}' \mat{S}_{XX} \mat{W}_{XZ})^{-1}
+                      \mat{W}_{XZ}' \mat{s}_{Xy} \tag{3}
+\end{align}
+where $\mat{S}_{ZZ} \equiv \mat{Z}' \mat{J}_T \mat{Z}$.
+
+\end{document}

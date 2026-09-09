@@ -1,0 +1,280 @@
+% jfe2019_corrigendum.tex
+%
+% Corrigendum to Kelly, Pruitt and Su (2019), "Characteristics are Covariances:
+% A Unified Model of Risk and Return," Journal of Financial Economics
+% 134(3): 501-524.
+%
+% NOTE: this source was reconstructed from the published PDF (formerly
+% corrigendum.pdf at the site root, renamed jfe2019_corrigendum.pdf)
+% (pdfTeX 1.40.25, September 2024); the original .tex was not available.
+% Text, tables and numbers are transcribed verbatim -- layout is a close
+% approximation, not a byte-for-byte match.
+%
+% Build from _tex/:  make ../jfe2019_corrigendum.pdf
+%              or:   latexmk -pdf jfe2019_corrigendum.tex
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- math
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+
+% --- floats
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+
+% --- text
+\usepackage{setspace}
+\usepackage{natbib}
+
+% --- links, in the same maroon the CV and the website use
+\usepackage{color}
+\definecolor{maroon}{rgb}{0.55,0.14,0.20}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=maroon,linkcolor=maroon,citecolor=maroon,
+            pdftitle={Corrigendum: Characteristics are Covariances},
+            pdfauthor={Bryan T. Kelly, Seth Pruitt, Yinan Su}}
+\usepackage[nameinlink]{cleveref}   % must follow hyperref
+
+% --- shorthands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\cbar}{\bar{c}}
+
+% Table note block: small-print explanation between caption and tabular.
+\newcommand{\tabnote}[1]{%
+  \begin{center}\begin{minipage}{0.86\textwidth}\small #1\end{minipage}\end{center}}
+
+\onehalfspacing
+
+\title{Corrigendum to\\ ``Characteristics are Covariances: A Unified Model of\\ Risk and Return''}
+\author{Bryan T. Kelly, Seth Pruitt, and Yinan Su}
+\date{September 2024}
+
+\begin{document}
+\maketitle
+
+We list label sections based on the date the typo or error was discussed in this
+document, which has been publicly available since June 2020. Sections are ordered
+in reverse chronological order.
+
+\section{September 2024---static versus dynamic loadings}
+
+\subsection{Changes to the paper}
+
+% NOTE: the published corrigendum gives the page range as 237-254 here, but the
+% article is 134(3): 501-524 (and every page reference below -- 504, 509, 511,
+% 513, 515, 517, 521 -- is consistent with 501-524). Left as printed; see the
+% repo notes before correcting.
+In the published version of ``Characteristics are Covariances: A Unified Model of
+Risk and Return'' (\emph{Journal of Financial Economics}, December 2019, 134(3):
+237--254) in section 4.10 we discuss the decomposition of characteristics into
+their historical mean and deviations from that mean, which we denote
+$\cbar_{i,t}$ and $(c_{i,t} - \cbar_{i,t})$, respectively (see page 521). In the
+code \texttt{IPCA\_empirical\_datamaker.m} we made an error in how historical
+means were calculated, at line 120. We thank Zehong Li for bringing this, and the
+following related typo, to our attention.\footnote{Furthermore, to avoid
+collinearity in the first month of data, we changed line 141 to replace the
+(rank-demeaned) characteristics with deviations from the historical mean only in
+months 2 and onwards.} An updated version of the code now resides in the Dropbox
+folder whose link is available at \url{https://sethpruitt.net/downloads/}, a
+folder where all our code has been publicly available since before the paper's
+publication. This error affects only KPS Table 14 for columns other than those
+labeled ``c''. (we use ``KPS'' to refer to tables in the publication, as opposed
+to this corrigendum)
+
+\begin{table}[htbp]
+\centering
+\caption{Corrected KPS Table 14, static versus dynamic loadings}
+\label{tab:kps14}
+\tabnote{This table reports percentage $R^2$ from IPCA specifications based on
+average characteristic levels (``$\cbar$''), time series deviations from average
+levels (``$c-\cbar$''), or our baseline specification in which levels and
+deviations are allowed to enter with different coefficients. It corrects the
+mistaken numbers reported in KPS Table 14.}
+\begin{tabular}{ccccccc}
+\toprule
+ & \multicolumn{3}{c}{Total $R^2$} & \multicolumn{3}{c}{Predictive $R^2$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$K$ & $\cbar$ & $c-\cbar$ & $\cbar,\, c-\cbar$ & $\cbar$ & $c-\cbar$ & $\cbar,\, c-\cbar$ \\
+\midrule
+1 & 14.1 & 13.2 & 14.9 & 0.29 & 0.39 & 0.36 \\
+2 & 15.7 & 14.4 & 16.5 & 0.29 & 0.40 & 0.35 \\
+3 & 16.5 & 15.1 & 17.6 & 0.32 & 0.70 & 0.44 \\
+4 & 16.8 & 15.6 & 18.2 & 0.33 & 0.70 & 0.44 \\
+5 & 17.2 & 15.9 & 18.8 & 0.33 & 0.69 & 0.74 \\
+6 & 17.4 & 16.2 & 19.1 & 0.35 & 0.70 & 0.73 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:kps14} provides the corrected results.\footnote{Also there is a typo in
+Table 14's notes: it should read ``different coefficients''.} The columns for $c$
+in KPS Table 14 are unchanged, and so we do not report them in \Cref{tab:kps14}.
+The corrected table largely echoes what we saw in KPS. There is little gained from
+breaking apart characteristics into $(\cbar, c-\cbar)$ rather than the
+characteristic itself $c$. In the corrected results, the deviations continue to be
+most important for conditional expectations, as they provide at least twice the
+predictive $R^2$ as historical means. This continues to support characteristic
+dynamics are important for understanding firm-level factor exposures.
+
+A related typo occurs because our data creation code was designed to use the exact
+same firm-month observations for our main analysis as for the analysis of section
+4.10. But in section 4.10 we consider a dataset with both characteristic means and
+deviations as separate firm-level characteristics, resulting in $L = 73$ as page
+521 says. For this reason, we put in a firm-count filter on our data creation:
+only months with 100 (a round number greater than 73) firm observations are
+retained. We first noted this data filter in the June 2020 version of this
+corrigendum, where we verified that our main results are unchanged by reduced the
+filter number.\footnote{When we do this, we should note that the factor-estimation
+regression can become undefined for $Z_t' Z_t$ with reduced rank, since then
+$\Gamma_\beta$ could pick off the null space of the matrix. It is a matter of data
+configuration (i.e.\ it is random) whether this is the case.}
+
+The filter results in our using $T = 599$ monthly observations, just as page 513
+states. This means that the months in our sample are July 1964 through May 2014:
+the first two years of the raw data are not used because the cross section of
+firms is small. Therefore we have an error in what is said (not the results
+reported) on page 515. We do use every month $t \geq 120$, but this means the
+parenthetical remark should state ``July 1974'' instead of ``July 1972''.
+
+\section{May 2024--Typo}
+
+There is a typo in the third unnumbered mathline on page 511, the one above
+``4.~Empirical findings''. It should read
+\[
+  \tilde{x}^b_t = Z_t' Z_t \tilde{\Gamma}_\beta \hat{f}_t + \tilde{d}^b_t .
+\]
+That is, it requires the premultiplication by $Z_t'$ analogous to equation 13 on
+page 509.
+
+We thank Valentin Luz for alerting us to this.
+
+\section{December 2023---arbitrage portfolios}
+
+\subsection{Changes to the paper}
+
+In the paper we report mistaken empirical results for the ``arbitrage''
+portfolios, in KPS Table 7. Our code erroneously over lagged---that is, the weight
+$w_{t-1}$ used $Z_{t-2}$ (in the code) instead of the proper $Z_{t-1}$ (as
+correctly written on page 517 in Section 4.5.3). For bringing this to our
+attention in the code \texttt{IPCA\_empirical\_GBGA\_outofsample.m} we thank the
+research team of Luca Pezzo, Raja Velu, Lei Wang, and Zhaoque (Chosen) Zhou. An
+updated version of the code now resides in the Dropbox folder whose link is
+available at \url{https://sethpruitt.net/downloads/}, a folder where all our code
+has been publicly available since before the paper's publication. To reiterate,
+only KPS Table 7 changes and the error had no effect on any other results.
+
+\begin{table}[htbp]
+\centering
+\caption{Corrected KPS Table 7, IPCA pure-alpha portfolios}
+\label{tab:kps7}
+\tabnote{This table reports the out-of-sample annualized Sharpe ratios for a
+portfolio designed to exploit characteristic-based mispricing estimated from
+$\Gamma_\alpha$ in the unrestricted IPCA model. It corrects the mistaken numbers
+reported in KPS Table 7.}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{6}{c}{$K$} \\
+\cmidrule(lr){2-7}
+ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+Sharpe ratio & 1.42 & 1.82 & 2.40 & 3.00 & 2.91 & 2.71 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The corrected results are in \Cref{tab:kps7}. Notably these annualized Sharpe
+ratios are above one and reach as high as 3. Therefore two statements we make in
+the text should be altered---we discuss them in the order of the page they appear.
+
+On page 504 it is stated:
+\begin{quote}
+However, we find that pure-alpha compensation is far smaller than that earned from
+harvesting factor risk premia.
+\end{quote}
+This is no longer true because the pure-alpha portfolio Sharpe ratio is not ``far
+smaller'' than the tangency portfolio Sharpe ratio reported in KPS Table 6, when
+$K \geq 3$. Indeed, we find the Sharpe ratios of comparable size.
+
+On page 517 we discuss KPS Table 7 and state:
+\begin{quote}
+Pure-alpha Sharpe ratios range from 0.55 to 1.07, and are substantially smaller
+than the factor risk premium portfolios reported in Table 6... And, with these
+Sharpe ratios, they appear far from consistent with the typical ``near arbitrage''
+interpretation of mispricing-based alpha.
+\end{quote}
+Obviously now the numerical range is 1.42 to 3.00 and so these are more consistent
+to the typical ``near arbitrage'' interpretation of mispricing-based alpha.
+
+\subsection{Support for the qualitative argument in KPS}
+
+Our qualitative conclusion in KPS was that an investor trading factor risk does
+not gain a significant amount by trading pure-alpha. After correcting the above
+mistakes, we continue to argue this is the case.
+
+To demonstrate this, we calculate two notions of a tangency portfolio. The first
+is the out-of-sample tangency portfolio attainable for an investor using only the
+restricted $K$-factor IPCA model with alphas fixed at zero (these are exactly the
+results in the second row of Panel A of KPS Table 6). The second uses the $K$
+factors from the restricted model, but also gives the investor access to the
+pure-alpha portfolio implied by the unrestricted model. As \Cref{tab:tangency}
+shows, inclusion of the pure-alpha portfolio has no material benefit for
+out-of-sample performance for $K > 3$.
+
+These findings support the statement (hidden in the ellipsis above) on KPS page
+517, albeit using a novel notion of the tangency portfolio:
+\begin{quote}
+While pure-alpha portfolios have the virtue of factor neutrality, they do not
+appear particularly attractive in terms of mean-variance efficiency.
+\end{quote}
+
+\begin{table}[htbp]
+\centering
+\caption{Tangency portfolios, restricted factors and pure-alpha portfolio}
+\label{tab:tangency}
+\tabnote{This table reports the out-of-sample annualized Sharpe ratios for two
+notions of a tangency portfolio. The first is the out-of-sample tangency portfolio
+attainable for an investor using only the restricted $K$-factor IPCA model with
+alphas fixed at zero. The second uses the $K$ factors from the restricted model,
+but also gives the investor access to the pure-alpha portfolio implied by the
+unrestricted model.}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{6}{c}{$K$} \\
+\cmidrule(lr){2-7}
+ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+Factors               & 0.62 & 0.62 & 2.51 & 3.09 & 3.89 & 4.05 \\
+Factors + pure-alpha  & 1.57 & 1.90 & 2.72 & 3.13 & 3.10 & 3.59 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Out-of-sample performance degrades when we add the pure-alpha portfolio to the
+factor space (of a sufficiently rich dimension), implying it adds nothing useful
+to investors' mean-variance objective.
+
+\section{June 2020---Typos}
+
+Table 3, Panel C, row SMB, column 1 has a typo: it should read ``29.7'' instead of
+``2.97''
+
+Footnote 26 should read ``at least 12 non-missing months'' instead of 60. If we
+instead require 60 months, the results are identical.
+
+Given the root-$N$ consistency of the factor estimates, we filtered the data to
+look only at months with at least 100 cross-sectional observations. If we reduce
+this filter to 6 observations (so that $Z_t' Z_t$ has rank $\geq 6$ every month)
+we pick up 12 more months of data. Our results are unchanged.
+
+We thank Philip Bold for alerting us to these.
+
+\end{document}

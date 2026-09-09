@@ -1,0 +1,81 @@
+% jfe2016_corrigendum.tex
+%
+% Corrigendum to Giglio, Kelly and Pruitt (2016), "Systemic Risk and the
+% Macroeconomy: An Empirical Evaluation," Journal of Financial Economics
+% 119(3): 457-471.
+%
+% Build from _tex/:  make ../jfe2016_corrigendum.pdf
+%              or:   latexmk -pdf jfe2016_corrigendum.tex
+%
+% make copies the finished PDF to the repo root; that root copy is the one the
+% website serves. Nothing in _tex/ is published.
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- math
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+
+% --- floats
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+
+% --- text
+\usepackage{setspace}
+\usepackage{natbib}
+
+% --- links, in the same maroon the CV and the website use
+\usepackage{color}
+\definecolor{maroon}{rgb}{0.55,0.14,0.20}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=maroon,linkcolor=maroon,citecolor=maroon,
+            pdftitle={Corrigendum: Systemic Risk and the Macroeconomy},
+            pdfauthor={Stefano Giglio, Bryan Kelly, Seth Pruitt}}
+\usepackage[nameinlink]{cleveref}   % must follow hyperref
+
+% --- theorem environments
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% --- shorthands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Corr}{Corr}
+\DeclareMathOperator*{\plim}{plim}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+
+\onehalfspacing
+
+\title{Corrigendum to ``Systemic Risk and the Macroeconomy:\\ An Empirical Evaluation''\\
+       \large \emph{Journal of Financial Economics} 119(3): 457--471}
+\author{Stefano Giglio \and Bryan Kelly \and Seth Pruitt}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Second-stage covariance}
+Table 5 describes the second stage of PQR as ``Cross-section covariance of $x_{it}$ and $\hat{\phi}_i$'' but the code (eg line 83 of \texttt{verb.m}) computes the regression coefficient which is the covariance scaled by the variance of $\hat{\phi}_i$. Since this is the same number for every cross section, the third-stage regression adjusts for that rescaling and the results are unchanged. The table should read ``Cross-section regression of $x_{it}$ on $\hat{\phi}_i$''. We thank Noam Tanner for bringing this to our attention.
+
+
+\bibliographystyle{plainnat}
+% \bibliography{../pruitt_bib}
+
+\end{document}
