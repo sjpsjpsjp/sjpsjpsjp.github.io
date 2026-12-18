@@ -28,6 +28,7 @@
                     <div class="dropdown-section-label">Working Papers</div>
                     <a href="#empirical-virtue">The Empirical Virtue of Complexity in Simple Economic Models</a>
                     <a href="#short-selling">Short Selling and the Processing of Public Information</a>
+                    <a href="#richardson-var">Richardson estimation of linear systems, with an application to VARs</a>
                     <a href="#risk-disclosures">Risk exposures from risk disclosures: What they said and how they said it</a>
                     <a href="#esg-pricing">ESG and the Conditional Pricing of Risk</a>
                     <a href="#ipca">Instrumented Principal Component Analysis <span style="font-size:0.8em;color:#8b2332;">R&amp;R QE</span></a>
@@ -128,6 +129,25 @@
             </div>
         </div>
 
+        <div class="paper" id="richardson-var" data-topics="asset-pricing macroeconomics econometrics">
+            <div class="paper-title">
+                Richardson estimation of linear systems, with an application to VARs
+            </div>
+            <div class="paper-links">
+                <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7840881">SSRN</a>
+            </div>
+            <div class="abstract-toggle" onclick="toggleAbstract(this)">
+                <span class="abstract-label">Sentence abstract <span class="abstract-arrow">&#9658;</span></span>
+                <p class="abstract-sentence">Richardson estimation is a regularized solve method for linear systems that is consistent when the system has a solution and convergent in direction when it does not, and I apply it to VARs.</p>
+                <p class="abstract-full" style="display:none">There are many economic systems AX=Y where we want to find X. Econometrically, the usual procedure is to estimate Ŷ and/or Â, then solve the system using the inverse of Â: this is an unregularized solve choice that is rarely treated as part of the estimation. I study Richardson (1911) estimation, which is a regularized solve method. When the system has a solution, the Richardson estimate is consistent, and it does not amplify estimation error by the condition number of Â as the inverse can. When the system has no solution, the estimate diverges—but its direction converges, which is all an objective homogeneous of degree zero requires. Long-run identification of structural shocks in vector autoregressions (VARs) is such an objective—I take it as an example of the method. Richardson identifies the long-run shocks consistently whether the VAR is stationary or cointegrated. In VAR simulations, Richardson is typically more accurate than alternative solve methods, and I find that it complements regularized parameter estimation.</p>
+            </div>
+            <div class="paper-tags">
+                <span class="tag">asset pricing</span>
+                <span class="tag">macroeconomics</span>
+                <span class="tag">econometrics</span>
+            </div>
+        </div>
+
         <div class="paper" id="risk-disclosures" data-topics="asset-pricing equity text-data">
             <div class="paper-title">
                 Risk exposures from risk disclosures: What they said and how they said it
@@ -199,7 +219,6 @@ ESG profile with little impact on risk-adjusted returns.</p>
             </div>
             <div class="paper-links">
                 <a href="https://ssrn.com/abstract=2983919">SSRN</a>
-                <a href="ipca_matlab.zip">Example MATLAB code</a>
                 <a href="downloads.html#maintained-ipca">Python GitHub</a>
             </div>
             <div class="abstract-toggle" onclick="toggleAbstract(this)">

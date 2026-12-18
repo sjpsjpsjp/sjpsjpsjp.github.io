@@ -18,9 +18,3 @@ exclude:
   # the root anyway, and a one-file directory would only add a way to run it
   # from the wrong place. Excluding it here unpublishes it just as effectively.
   - generate_pages.py
-
-# Deliberately NOT excluded: ipca.py and ipca_public.py. No page links them any
-# more -- the IPCA offering points at github.com/sjpsjpsjp/ipca -- but they were
-# linked as "Python code (Pruitt)" from 2026-03-24 (2382c68) to 2026-04-02
-# (6eb285b), so an external bookmark may still reach them. They are cheap to
-# keep serving; unpublishing them would only break links.
